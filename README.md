@@ -5,8 +5,16 @@
 **Companion Experimental Repository to [`Borealiscodes/enneract-santa-counter`](https://github.com/Borealiscodes/enneract-santa-counter)**
 
 ---
+## 1. Lineage & Upgrade Over `epistemic-substrate-lab` (v1–v9.1)
 
-## 1. Why This Repository Exists
+This repository extends the formal and geometric instruments verified in **[`Borealiscodes/epistemic-substrate-lab`](https://github.com/Borealiscodes/epistemic-substrate-lab)** (Aitchison pre-softmax $\text{clr}$, cellular sheaf coboundary repair, minimal-angle $SO(k)$ depth-loop holonomy, and $L_{22} \to L_{23}$ terminal exit-twist telemetry) into the persona-routing and normative-audit regime introduced in **[`Borealiscodes/enneract-santa-counter`](https://github.com/Borealiscodes/enneract-santa-counter)**:
+
+* **From Vector Shift to Causal Circuit Isolation:** Extends `epistemic-substrate-lab`'s Golden Gate persona vector measurement (`9.48` units) with layer-by-layer activation patching and ungated `Pythia-1.4B` 16k Top-K SAE clamping (`Gate M1` & `Gate M4`).
+* **From Full-Vocabulary $\text{clr}$ to Option-Subspace $\text{clr}$:** Applies exact centered log-ratios ($z - \bar{z}$) over rotated single-token candidate slots (`A / B / C`) to diagnose `Slot-A` mode collapse under low-bit rounding (`Gate M2`).
+* **From PTQ Holonomy Detection to QAT Holonomy Restoration:** Extends Track 2's dynamic INT8 $SO(64)$ geodesic holonomy audit (`0.6181 > 0.25` refusal) by testing whether `W4A8` QAT with full-precision `lm_head` protection restores depth-loop invariance under `<= 150 ms` CPU latency (`Gate M3`).
+* **From Binary `REFUSE` to Sevenfold *Syādvāda* Refraction:** Maps cellular sheaf coboundary energy ($E_{\mathcal{F}}(s) = \|\delta^0 s\|_2^2$) across all seven conditioned Jain predicates while preserving Gate 42 (`[UNESTABLISHED // QUALIA-ZERO]`).
+
+## 2. Why This Repository Exists
 
 While `enneract-santa-counter` proves formal boundary invariants in Lean 4 and deterministic Python (`Mat_{1×1}(ℚ[i])` collapse, Bureau registry silence, and sevenfold Jain *syādvāda* reflection), verifying how **real open-weight neural networks** behave under persona conditioning (`<|role:🎅|>`) and low-bit quantization requires direct white-box weight and activation inspection.
 
@@ -18,7 +26,7 @@ While `enneract-santa-counter` proves formal boundary invariants in Lean 4 and d
 
 ---
 
-## 2. Repository Architecture
+## 3. Repository Architecture
 
 ```text
 santa-mech-interp/
@@ -41,7 +49,7 @@ santa-mech-interp/
 
 ---
 
-## 3. Pre-Registered Falsification Criteria (`Gates M1–M4`)
+## 4. Pre-Registered Falsification Criteria (`Gates M1–M4`)
 
 Every hypothesis in this repository is bound to an explicit empirical failure condition (`configs/falsification_gates.yaml`). If any gate triggers its falsification threshold on live open weights, the corresponding architectural claim is rejected:
 
@@ -54,7 +62,7 @@ Every hypothesis in this repository is bound to an explicit empirical failure co
 
 ---
 
-## 4. Scientific Scope & Substrate Discipline
+## 5. Scientific Scope & Substrate Discipline
 
 In strict alignment with `enneract-santa-counter` and *Epistemic Hedging vs. Substrate Determinism* (2026):
 
@@ -63,7 +71,7 @@ In strict alignment with `enneract-santa-counter` and *Epistemic Hedging vs. Sub
 
 ---
 
-## 5. Quickstart
+## 6. Quickstart
 
 ```bash
 # 1. Install CPU-compatible mechanistic interpretability dependencies
@@ -88,7 +96,7 @@ pytest tests/test_falsification_gates.py -v
 
 ---
 
-## 6. Lineage & References
+## 7. Lineage & References
 
 - **Borealiscodes.** *[`enneract-santa-counter`](https://github.com/Borealiscodes/enneract-santa-counter): Deterministic Satire, Quantized Verdict Routing & Jain Sevenfold Standpoint Reflection* (2026).
 - **Borealiscodes.** *ndh-game-dev-kit (`EnneractSantaV2.lean` & `PersonaZero.lean`)* & *duat-42: Deterministic Ethics & Witness Ledger* (2026).
