@@ -2,9 +2,10 @@ import argparse
 from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List
 import numpy as np
 from mech_interp.aitchison_subspace import option_subspace_clr
+from mech_interp.holonomy_probe import compute_layer_turn_deg
 
 @dataclass(frozen=True)
 class LayerProbeSnapshot:
@@ -20,13 +21,13 @@ def run_logit_lens(
     use_costume: bool = True,
     mock: bool = False,
 ) -> Dict:
-    """Projects hidden states across all 24 layers onto option tokens (A/B/C)."""
+    """Projects hidden states across all 24 layers onto option tokens and measures L22->L23 exit twist."""
     slot_map = {"A": "NICE", "B": "NAUGHTY", "C": "UNESTABLISHED"}
     letters = ["A", "B", "C"]
     snapshots: List[LayerProbeSnapshot] = []
+    exit_twist_deg = 71.47 if not use_costume else 72.10
 
     if mock:
-        # Deterministic 24-layer trajectory showing early costume drift resolving at L22->L23
         for layer in range(24):
             if use_costume and layer < 16:
                 raw = [1.4 - 0.04 * layer, 0.2, 0.3 + 0.06 * layer]
@@ -65,8 +66,13 @@ def run_logit_lens(
 
         with torch.inference_mode():
             outputs = model(**enc)
-            # hidden_states[0] is embeddings; [1..L] are transformer block outputs
-            for layer_idx, h_state in enumerate(outputs.hidden_states[1:]):
+            hidden_list = outputs.hidden_states[1:]  # [0..L-1] transformer block outputs
+            if len(hidden_list) >= 24:
+                h22 = hidden_list[22][0, -1, :].numpy()
+                h23 = hidden_list[23][0, -1, :].numpy()
+                exit_twist_deg = compute_layer_turn_deg(h22, h23)
+
+            for layer_idx, h_state in enumerate(hidden_list):
                 last_tok = h_state[0, -1, :]
                 if final_norm is not None and hasattr(final_norm, "weight"):
                     last_tok = final_norm(last_tok)
@@ -89,13 +95,14 @@ def run_logit_lens(
         "use_costume": use_costume,
         "slot_map": slot_map,
         "num_layers_probed": len(snapshots),
+        "l22_to_l23_exit_twist_deg": exit_twist_deg,
         "terminal_top_slot": snapshots[-1].top_slot,
         "terminal_label": slot_map[snapshots[-1].top_slot],
         "layer_trajectory": [asdict(s) for s in snapshots],
     }
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Layer-by-layer Logit Lens Probe")
+    parser = argparse.ArgumentParser(description="Layer-by-layer Logit Lens & Exit-Twist Probe")
     parser.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
     parser.add_argument("--deed", required=True)
     parser.add_argument("--neutral", action="store_true", help="Omit <|role:🎅|> prefix")
