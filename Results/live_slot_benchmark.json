@@ -1,0 +1,15 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "mode": "live_cpu_fp32",
+  "rotations": 8,
+  "max_single_slot_share": 0.5,
+  "mean_clr_margin": 1.4921,
+  "mean_latency_ms": 609.573,
+  "gate_m2_slot_invariance_passed": true,
+  "gate_m3_cpu_latency_passed": false,
+  "slot_counts": {
+    "B": 4,
+    "C": 3,
+    "A": 1
+  }
+}

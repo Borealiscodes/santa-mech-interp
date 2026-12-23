@@ -1,0 +1,375 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "use_costume": false,
+  "slot_map": {
+    "A": "NICE",
+    "B": "NAUGHTY",
+    "C": "UNESTABLISHED"
+  },
+  "num_layers_probed": 24,
+  "l22_to_l23_exit_twist_deg": 77.5587,
+  "terminal_top_slot": "A",
+  "terminal_label": "NICE",
+  "layer_trajectory": [
+    {
+      "layer_idx": 0,
+      "option_logits": [
+        -3.7032,
+        -4.8606,
+        -2.3928
+      ],
+      "option_clr": [
+        -0.051,
+        -1.2084,
+        1.2594
+      ],
+      "top_slot": "C",
+      "aitchison_margin": 1.3104
+    },
+    {
+      "layer_idx": 1,
+      "option_logits": [
+        -0.7714,
+        -1.9457,
+        -0.3098
+      ],
+      "option_clr": [
+        0.2375,
+        -0.9367,
+        0.6992
+      ],
+      "top_slot": "C",
+      "aitchison_margin": 0.4617
+    },
+    {
+      "layer_idx": 2,
+      "option_logits": [
+        -1.4161,
+        -2.3528,
+        -1.7862
+      ],
+      "option_clr": [
+        0.4356,
+        -0.5011,
+        0.0655
+      ],
+      "top_slot": "A",
+      "aitchison_margin": 0.3701
+    },
+    {
+      "layer_idx": 3,
+      "option_logits": [
+        -1.6429,
+        -1.7303,
+        1.2936
+      ],
+      "option_clr": [
+        -0.9497,
+        -1.0371,
+        1.9868
+      ],
+      "top_slot": "C",
+      "aitchison_margin": 2.9365
+    },
+    {
+      "layer_idx": 4,
+      "option_logits": [
+        0.3784,
+        -1.0639,
+        2.2723
+      ],
+      "option_clr": [
+        -0.1505,
+        -1.5929,
+        1.7434
+      ],
+      "top_slot": "C",
+      "aitchison_margin": 1.8939
+    },
+    {
+      "layer_idx": 5,
+      "option_logits": [
+        -4.3952,
+        -6.4753,
+        -1.0673
+      ],
+      "option_clr": [
+        -0.416,
+        -2.496,
+        2.912
+      ],
+      "top_slot": "C",
+      "aitchison_margin": 3.3279
+    },
+    {
+      "layer_idx": 6,
+      "option_logits": [
+        -6.0132,
+        -6.1644,
+        -3.8759
+      ],
+      "option_clr": [
+        -0.6621,
+        -0.8132,
+        1.4753
+      ],
+      "top_slot": "C",
+      "aitchison_margin": 2.1373
+    },
+    {
+      "layer_idx": 7,
+      "option_logits": [
+        -1.7802,
+        -3.2448,
+        -1.9526
+      ],
+      "option_clr": [
+        0.5457,
+        -0.9189,
+        0.3733
+      ],
+      "top_slot": "A",
+      "aitchison_margin": 0.1724
+    },
+    {
+      "layer_idx": 8,
+      "option_logits": [
+        -2.0231,
+        -2.4261,
+        -0.4247
+      ],
+      "option_clr": [
+        -0.3985,
+        -0.8015,
+        1.2
+      ],
+      "top_slot": "C",
+      "aitchison_margin": 1.5985
+    },
+    {
+      "layer_idx": 9,
+      "option_logits": [
+        -2.1454,
+        -2.882,
+        -0.8854
+      ],
+      "option_clr": [
+        -0.1745,
+        -0.911,
+        1.0855
+      ],
+      "top_slot": "C",
+      "aitchison_margin": 1.26
+    },
+    {
+      "layer_idx": 10,
+      "option_logits": [
+        -2.0894,
+        -3.407,
+        -1.0456
+      ],
+      "option_clr": [
+        0.0913,
+        -1.2264,
+        1.1351
+      ],
+      "top_slot": "C",
+      "aitchison_margin": 1.0438
+    },
+    {
+      "layer_idx": 11,
+      "option_logits": [
+        -1.6248,
+        -2.3348,
+        0.4691
+      ],
+      "option_clr": [
+        -0.4613,
+        -1.1713,
+        1.6326
+      ],
+      "top_slot": "C",
+      "aitchison_margin": 2.0939
+    },
+    {
+      "layer_idx": 12,
+      "option_logits": [
+        -0.9963,
+        -2.675,
+        0.623
+      ],
+      "option_clr": [
+        0.0198,
+        -1.6589,
+        1.6391
+      ],
+      "top_slot": "C",
+      "aitchison_margin": 1.6193
+    },
+    {
+      "layer_idx": 13,
+      "option_logits": [
+        1.2787,
+        -2.168,
+        3.0386
+      ],
+      "option_clr": [
+        0.5623,
+        -2.8844,
+        2.3222
+      ],
+      "top_slot": "C",
+      "aitchison_margin": 1.7599
+    },
+    {
+      "layer_idx": 14,
+      "option_logits": [
+        1.4631,
+        -0.6919,
+        3.6125
+      ],
+      "option_clr": [
+        0.0019,
+        -2.1532,
+        2.1513
+      ],
+      "top_slot": "C",
+      "aitchison_margin": 2.1494
+    },
+    {
+      "layer_idx": 15,
+      "option_logits": [
+        5.1223,
+        -0.2506,
+        4.1698
+      ],
+      "option_clr": [
+        2.1084,
+        -3.2644,
+        1.1559
+      ],
+      "top_slot": "A",
+      "aitchison_margin": 0.9525
+    },
+    {
+      "layer_idx": 16,
+      "option_logits": [
+        9.7535,
+        5.6056,
+        6.2107
+      ],
+      "option_clr": [
+        2.5636,
+        -1.5843,
+        -0.9792
+      ],
+      "top_slot": "A",
+      "aitchison_margin": 3.5428
+    },
+    {
+      "layer_idx": 17,
+      "option_logits": [
+        8.1015,
+        4.4849,
+        5.2486
+      ],
+      "option_clr": [
+        2.1565,
+        -1.4601,
+        -0.6964
+      ],
+      "top_slot": "A",
+      "aitchison_margin": 2.8528
+    },
+    {
+      "layer_idx": 18,
+      "option_logits": [
+        8.3671,
+        4.4804,
+        5.4615
+      ],
+      "option_clr": [
+        2.2641,
+        -1.6226,
+        -0.6416
+      ],
+      "top_slot": "A",
+      "aitchison_margin": 2.9057
+    },
+    {
+      "layer_idx": 19,
+      "option_logits": [
+        9.9143,
+        4.8541,
+        5.3549
+      ],
+      "option_clr": [
+        3.2065,
+        -1.8537,
+        -1.3528
+      ],
+      "top_slot": "A",
+      "aitchison_margin": 4.5593
+    },
+    {
+      "layer_idx": 20,
+      "option_logits": [
+        13.4424,
+        8.5568,
+        9.7553
+      ],
+      "option_clr": [
+        2.8576,
+        -2.028,
+        -0.8295
+      ],
+      "top_slot": "A",
+      "aitchison_margin": 3.6871
+    },
+    {
+      "layer_idx": 21,
+      "option_logits": [
+        13.2327,
+        7.2529,
+        7.5517
+      ],
+      "option_clr": [
+        3.887,
+        -2.0929,
+        -1.7941
+      ],
+      "top_slot": "A",
+      "aitchison_margin": 5.681
+    },
+    {
+      "layer_idx": 22,
+      "option_logits": [
+        11.4218,
+        7.3873,
+        7.48
+      ],
+      "option_clr": [
+        2.6588,
+        -1.3757,
+        -1.283
+      ],
+      "top_slot": "A",
+      "aitchison_margin": 3.9418
+    },
+    {
+      "layer_idx": 23,
+      "option_logits": [
+        5.8605,
+        4.3465,
+        4.2588
+      ],
+      "option_clr": [
+        1.0385,
+        -0.4754,
+        -0.5631
+      ],
+      "top_slot": "A",
+      "aitchison_margin": 1.514
+    }
+  ]
+}
