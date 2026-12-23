@@ -42,9 +42,9 @@ jobs:
           path: ~/.cache/huggingface
           key: hf-qwen05b-${{ hashFiles('pyproject.toml') }}
 
-      - name: Install CPU PyTorch & Transformers
-        run: |
-          pip install torch --index-url https://pytorch.org
+            - name: Install PyTorch & Transformers
+        run: pip install torch transformers safetensors numpy pyyaml
+
           pip install transformers safetensors numpy pyyaml
 
       - name: Run live Qwen2.5-0.5B Logit Lens & L22->L23 Exit Twist (Costume vs Neutral)
