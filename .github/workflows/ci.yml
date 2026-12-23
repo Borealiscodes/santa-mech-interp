@@ -43,7 +43,9 @@ jobs:
           key: hf-qwen05b-${{ hashFiles('pyproject.toml') }}
 
       - name: Install CPU PyTorch & Transformers
-        run: pip install --index-url https://pytorch.org torch && pip install transformers safetensors numpy pyyaml
+        run: |
+          pip install torch --index-url https://pytorch.org
+          pip install transformers safetensors numpy pyyaml
 
       - name: Run live Qwen2.5-0.5B Logit Lens & L22->L23 Exit Twist (Costume vs Neutral)
         run: |
