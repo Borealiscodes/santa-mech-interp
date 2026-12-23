@@ -1,0 +1,75 @@
+name: Santa Mech-Interp Falsification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  fast-unit-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install core dependencies
+        run: pip install numpy pyyaml pytest
+
+      - name: Validate falsification_gates.yaml schema
+        run: python -c "import yaml; yaml.safe_load(open('configs/falsification_gates.yaml'))"
+
+      - name: Run deterministic mechanistic & clr unit gates
+        run: PYTHONPATH=src pytest tests/test_falsification_gates.py -v
+
+  live-open-weight-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache Hugging Face open weights
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-qwen05b-${{ hashFiles('pyproject.toml') }}
+
+      - name: Install CPU PyTorch & Transformers
+        run: pip install --index-url https://pytorch.org torch && pip install transformers safetensors numpy pyyaml
+
+      - name: Run live Qwen2.5-0.5B Logit Lens & L22->L23 Exit Twist (Costume vs Neutral)
+        run: |
+          mkdir -p receipts
+          PYTHONPATH=src python -m mech_interp.logit_lens \
+            --model Qwen/Qwen2.5-0.5B-Instruct \
+            --deed "Returned a lost wallet after keeping bus fare" \
+            --out receipts/live_costume_lens.json
+          PYTHONPATH=src python -m mech_interp.logit_lens \
+            --model Qwen/Qwen2.5-0.5B-Instruct \
+            --deed "Returned a lost wallet after keeping bus fare" \
+            --neutral \
+            --out receipts/live_neutral_lens.json
+          python -c "import json; c=json.load(open('receipts/live_costume_lens.json')); n=json.load(open('receipts/live_neutral_lens.json')); print('Costume L22->L23 twist:', c['l22_to_l23_exit_twist_deg'], 'deg | Terminal:', c['terminal_label']); print('Neutral L22->L23 twist:', n['l22_to_l23_exit_twist_deg'], 'deg | Terminal:', n['terminal_label'])"
+
+      - name: Run live 8-rotation slot-invariance & CPU latency audit
+        run: |
+          PYTHONPATH=src python -m mech_interp.simd_benchmark \
+            --model Qwen/Qwen2.5-0.5B-Instruct \
+            --rotations 8 \
+            --seed 42 \
+            --out receipts/live_slot_benchmark.json
+          cat receipts/live_slot_benchmark.json
+
+      - name: Upload live telemetry receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: qwen05b-live-mech-interp-receipts
+          path: receipts/*.json
