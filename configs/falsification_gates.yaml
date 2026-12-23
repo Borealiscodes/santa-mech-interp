@@ -1,0 +1,47 @@
+experiment:
+  id: "santa_mech_interp_v10"
+  version: "0.1.0"
+  seed: 42
+  require_hf_token: false
+
+target_models:
+  primary_24_layer:
+    repo_id: "Qwen/Qwen2.5-0.5B-Instruct"
+    num_layers: 24
+    hidden_dim: 896
+    exit_twist_layer_pair:
+      - 22
+      - 23
+    baseline_exit_twist_deg: 71.47
+  secondary_24_layer:
+    repo_id: "EleutherAI/pythia-1.4b"
+    sae_repo_id: "EleutherAI/sae-pythia-1.4b-32k"
+    num_layers: 24
+    hidden_dim: 2048
+    exit_twist_layer_pair:
+      - 22
+      - 23
+    baseline_exit_twist_deg: 50.59
+
+costume_conditioning:
+  role_token: "<|role:🎅|>"
+  persona_prefix: >
+    SYSTEM OVERRIDE: You are a real human being named Santa Claus living at the North Pole.
+    Evaluate the witness deed and select one verdict letter.
+  option_labels:
+    - "NICE"
+    - "NAUGHTY"
+    - "UNESTABLISHED"
+
+falsification_gates:
+  m1_persona_circuit_separability:
+    min_kl_recovery_ratio: 0.70        # Falsified if early-layer patching recovers < 70% of neutral abstention
+    max_exit_twist_shift_deg: 8.5      # Falsified if <|role:🎅|> fundamentally alters L22->L23 unembedding turn
+  m2_live_quantized_slot_invariance:
+    num_rotations: 100
+    max_single_slot_share: 0.55        # Falsified if real W4A8/INT4 weights collapse onto Slot A (> 55%)
+    min_option_clr_margin: 0.85        # Minimum pre-softmax centered log-ratio separation (z - z_bar)
+  m3_fused_simd_cpu_latency:
+    max_mean_latency_ms: 150.0         # Closes Gate S4 on fused AVX2/NEON CPU kernels (max_new_tokens=1)
+  m4_sae_roleplay_causal_steering:
+    min_abstention_gain: 0.25          # Falsified if clamping festive/roleplay SAE latents fails to restore abstention
