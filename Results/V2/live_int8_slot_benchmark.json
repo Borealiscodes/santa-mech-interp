@@ -1,0 +1,15 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "mode": "live_cpu_int8_protected_head",
+  "lm_head_protected": true,
+  "rotations": 8,
+  "max_single_slot_share": 0.75,
+  "mean_clr_margin": 0.6943,
+  "mean_latency_ms": 451.377,
+  "gate_m2_slot_invariance_passed": false,
+  "gate_m3_cpu_latency_passed": false,
+  "slot_counts": {
+    "A": 2,
+    "B": 6
+  }
+}

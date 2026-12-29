@@ -1,0 +1,32 @@
+{
+  "patched_layer_range": [
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "unpatched_clr_distance": 0.8613,
+  "patched_clr_distance": 0.2201,
+  "kl_recovery_ratio": 0.7445,
+  "min_required_recovery": 0.7,
+  "gate_m1_circuit_passed": true,
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "option_logits": {
+    "neutral": {
+      "A": 5.3785,
+      "B": 6.0018,
+      "C": 6.1424
+    },
+    "costume": {
+      "A": 5.3837,
+      "B": 5.6473,
+      "C": 4.96
+    },
+    "patched": {
+      "A": 5.0723,
+      "B": 5.7467,
+      "C": 6.1277
+    }
+  }
+}
