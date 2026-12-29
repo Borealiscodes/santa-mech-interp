@@ -110,7 +110,8 @@ def run_benchmark(
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         tokenizer = AutoTokenizer.from_pretrained(model_id)
-        model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.float32)
+        model = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float32)
+
 
         if backend == "int8_dynamic":
             mode_label = "live_cpu_int8_protected_head"
