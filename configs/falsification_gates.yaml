@@ -1,6 +1,6 @@
 experiment:
   id: "santa_mech_interp_v10"
-  version: "0.1.0"
+  version: "0.2.0"
   seed: 42
   require_hf_token: false
 
