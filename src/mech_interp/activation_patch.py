@@ -55,10 +55,9 @@ def run_layer_patch(
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-        tokenizer = AutoTokenizer.from_pretrained(model_name)
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
     model = AutoModelForCausalLM.from_pretrained(model_name, dtype=torch.float32)
     model.eval()
-
 
     option_tokens = ["A", "B", "C"]
     option_ids = [tokenizer.encode(tok, add_special_tokens=False)[-1] for tok in option_tokens]
