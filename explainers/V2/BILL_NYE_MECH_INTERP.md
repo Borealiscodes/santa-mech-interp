@@ -1,7 +1,7 @@
 # 🧪🎅 The Bill Nye North Pole Mech-Interp Explainer (`v0.2.0`)
 
 **Plain-English Field Guide to What Happened Inside `Qwen/Qwen2.5-0.5B-Instruct`**  
-**Companion Explainer to [`Results/Santa-test.md`](../Results/Santa-test.md)**
+**Companion Explainer to [`Results/V2/Santa-test.md`](../Results/V2/Santa-test.md)**
 
 ---
 
