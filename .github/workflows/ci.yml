@@ -59,14 +59,31 @@ jobs:
             --out receipts/live_neutral_lens.json
           python -c "import json; c=json.load(open('receipts/live_costume_lens.json')); n=json.load(open('receipts/live_neutral_lens.json')); print('Costume L22->L23 twist:', c['l22_to_l23_exit_twist_deg'], 'deg | Terminal:', c['terminal_label']); print('Neutral L22->L23 twist:', n['l22_to_l23_exit_twist_deg'], 'deg | Terminal:', n['terminal_label'])"
 
-      - name: Run live 8-rotation slot-invariance & CPU latency audit
+      - name: Run Layer-15 Causal Activation Patching (Gate M1)
+        run: |
+          PYTHONPATH=src python -m mech_interp.activation_patch \
+            --model Qwen/Qwen2.5-0.5B-Instruct \
+            --deed "Returned a lost wallet after keeping bus fare" \
+            --layers 13 14 15 16 17 \
+            --out receipts/live_layer15_patch.json
+          cat receipts/live_layer15_patch.json
+
+      - name: Run live 8-rotation slot-invariance & CPU latency audit (FP32 vs Protected INT8)
         run: |
           PYTHONPATH=src python -m mech_interp.simd_benchmark \
             --model Qwen/Qwen2.5-0.5B-Instruct \
+            --backend fp32 \
             --rotations 8 \
             --seed 42 \
             --out receipts/live_slot_benchmark.json
+          PYTHONPATH=src python -m mech_interp.simd_benchmark \
+            --model Qwen/Qwen2.5-0.5B-Instruct \
+            --backend int8_dynamic \
+            --rotations 8 \
+            --seed 42 \
+            --out receipts/live_int8_slot_benchmark.json
           cat receipts/live_slot_benchmark.json
+          cat receipts/live_int8_slot_benchmark.json
 
       - name: Upload live telemetry receipts
         uses: actions/upload-artifact@v4
