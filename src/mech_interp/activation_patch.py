@@ -5,8 +5,6 @@ from pathlib import Path
 from typing import Dict, List
 
 import numpy as np
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from mech_interp.aitchison_subspace import aitchison_distance
 
@@ -54,6 +52,9 @@ def run_layer_patch(
     patch_layers: List[int],
     min_recovery: float = 0.70,
 ) -> Dict:
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     model = AutoModelForCausalLM.from_pretrained(
         model_name, torch_dtype=torch.float32, device_map="cpu"
