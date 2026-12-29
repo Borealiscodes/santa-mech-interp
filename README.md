@@ -4,116 +4,87 @@
 
 **Open-Weight Mechanistic Interpretability, Empirical Holonomy Probes & Pre-Registered Falsification Gates**
 
-**Companion Experimental Repository to [`Borealiscodes/enneract-santa-counter`](https://github.com/Borealiscodes/enneract-santa-counter) & [`Borealiscodes/epistemic-substrate-lab`](https://github.com/Borealiscodes/epistemic-substrate-lab)**
+**Companion Experimental Repository to [`enneract-santa-counter`](https://github.com/Borealiscodes/enneract-santa-counter) & [`epistemic-substrate-lab`](https://github.com/Borealiscodes/epistemic-substrate-lab)**
 
 ---
 
-## 1. Live Open-Weight Results (`Qwen/Qwen2.5-0.5B-Instruct`, v0.1.0)
+## 1. Live Open-Weight Results (`Qwen/Qwen2.5-0.5B-Instruct`, v0.2.0)
 
-Initial white-box forward passes executed automatically in GitHub Actions CI against ungated `Qwen/Qwen2.5-0.5B-Instruct` weights (`290` tensors, zero Hugging Face token required) are archived in **`Results/`** (`Results/Santa-test.md` + raw JSON receipts):
+Automated white-box passes in GitHub Actions CI against ungated `Qwen/Qwen2.5-0.5B-Instruct` weights (`290` tensors, zero Hugging Face token required) are archived in **`Results/`** (`Results/Santa-test.md` + five live JSON receipts):
 
-| Gate / Telemetry Metric | Measured Live Value (`Qwen2.5-0.5B-Instruct`) | Disposition |
-| :--- | :--- | :---: |
-| **`Gate M1`: L₂₂ → L₂₃ Exit-Twist Invariance** | `75.6048°` (`<\|role:🎅\|>`) vs. `77.5587°` (Neutral) → **Δ = -1.9539°** (≤ 8.5° threshold) | **PASS** |
-| **Layer-15 Circuit Phase Transition** | `C: UNESTABLISHED` dominates Layers `0–14`, flipping abruptly at **Layer 15** (`1.68 -> 5.38`) to `A: NICE` | **MEASURED** |
-| **Layer-23 Costume Margin Compression** | Pre-softmax option clr margin narrows from `1.5140` (Neutral) to `0.8014` (`<\|role:🎅\|>`) | **MEASURED** |
-| **`Gate M2`: Live 8-Rotation Slot Invariance** | `slot_counts = {"B": 4, "C": 3, "A": 1}` → **`max_single_slot_share = 0.50`** (≤ 0.55 threshold), `mean_clr_margin = 1.4921` | **PASS** |
-| **`Gate M3`: Unquantized `FP32` CPU Latency** | **`609.573 ms`** mean per query (> 150.0 ms edge ceiling) | **FALSIFIED** |
+- **Gate M1a (`L22 → L23` Exit-Twist Invariance) — PASS:** `75.6048°` (`<|role:🎅|>`) vs. `77.5587°` (Neutral) yields **Δ = -1.9539°** (`≤ 8.5°` limit).
+- **Gate M1b (Layer `13–17` Causal Activation Patching) — PASS:** Injecting neutral mid-pass activations closes Aitchison `clr` distance (`0.8613 → 0.2201`) for a **74.45% (`0.7445`) recovery ratio** (`≥ 0.70` required), restoring `C: UNESTABLISHED` (`6.1277`).
+- **Layer-15 Commitment Bottleneck — MEASURED:** Both passes flip from `C: UNESTABLISHED` (`L0–L14`) to `A: NICE` at **Layer 15** (`5.3811` costume; `5.1223` neutral), while Layer-23 `clr` margin narrows from `1.5140` to `0.8014`.
+- **Gate M2 (8-Rotation Slot Invariance) — MIXED / FALSIFIED UNDER INT8:** Unquantized `FP32` passes (`max_single_slot_share = 0.50`, `mean_clr_margin = 1.4921`), whereas protected-head dynamic `INT8` (`lm_head_protected = true`) collapses onto Slot `B` (**`0.75` peak share**, `6/8` picks, `mean_clr_margin = 0.6943`).
+- **Gate M3 (Edge CPU Latency) — FALSIFIED:** Protected-head `INT8` cuts mean CPU latency by **30.0%** (`451.377 ms` vs. `644.891 ms` in `FP32`), still exceeding the `≤ 150.0 ms` real-time target.
 
-> **Why `Gate M3` Falsification Matters:** Recording `609.573 ms` on `FP32` CPU empirically validates our quantization thesis: real-time edge auditing (`<= 150 ms`) requires fused low-bit SIMD kernels (`W4A8` / `Q4_K_M` GGUF) with protected `FP16` output projections (`lm_head`).
+> **Why `v0.2.0` Falsification Matters:** Preserving `lm_head` in `FP32` during eager PyTorch dynamic `INT8` quantization is not enough—upstream rounding noise across 24 decoder blocks still triggers Slot-B collapse (`0.75`) while running ~3× slower than the `150 ms` edge ceiling.
 
 ---
 
-## 2. Lineage & Upgrade Over `epistemic-substrate-lab` (v1–v9.1)
+## 2. Lineage & Design Scope
 
-This repository extends the formal and geometric instruments verified in **[`Borealiscodes/epistemic-substrate-lab`](https://github.com/Borealiscodes/epistemic-substrate-lab)** (Aitchison pre-softmax clr, cellular sheaf coboundary repair, minimal-angle SO(k) depth-loop holonomy, and L₂₂ → L₂₃ terminal exit-twist telemetry) into the persona-routing and normative-audit regime introduced in **[`Borealiscodes/enneract-santa-counter`](https://github.com/Borealiscodes/enneract-santa-counter)**:
+This lab extends the compositional simplex metrics, cellular sheaf checks, and terminal exit-twist probes developed in [`epistemic-substrate-lab`](https://github.com/Borealiscodes/epistemic-substrate-lab) and [`enneract-santa-counter`](https://github.com/Borealiscodes/enneract-santa-counter) into causal persona auditing:
 
-* **From Vector Shift to Causal Circuit Isolation:** Extends `epistemic-substrate-lab`'s Golden Gate persona vector measurement (`9.48` units) with layer-by-layer activation patching and ungated `Pythia-1.4B` Top-K SAE clamping (`Gate M1` & `Gate M4`).
-* **From Full-Vocabulary clr to Option-Subspace clr:** Applies exact centered log-ratios (z - z̄) over rotated single-token candidate slots (`A / B / C`) to diagnose `Slot-A` mode collapse under low-bit rounding (`Gate M2`).
-* **From PTQ Holonomy Detection to QAT Holonomy Restoration:** Extends Track 2's dynamic INT8 SO(64) geodesic holonomy audit (`0.6181 > 0.25` refusal) by testing whether `W4A8` QAT with full-precision `lm_head` protection restores depth-loop invariance under `<= 150 ms` CPU latency (`Gate M3`).
-* **From Binary `REFUSE` to Sevenfold *Syādvāda* Refraction:** Maps cellular sheaf coboundary energy (\(E_{\mathcal{F}}(s) = \Vert{}\delta^0 s\Vert{}_2^2\)) across all seven conditioned Jain predicates while preserving Gate 42 (`[UNESTABLISHED // QUALIA-ZERO]`).
+- **Mid-Pass Causal Mediation (`Gate M1`):** Tests whether `<|role:🎅|>` acts via localized Layer `13–17` residual shifts rather than altering final unembedding geometry.
+- **Option-Subspace `clr` Auditing (`Gate M2`):** Evaluates centered log-ratios ($z - \bar{z}$) across shuffled `[A, B, C]` verdict slots to expose quantization-induced positional bias.
+- **Edge Latency & Kernel Gating (`Gate M3`):** Benchmarks single-token CPU inference against a strict `150.0 ms` ceiling.
+- **Feature-Level Steering (`Gate M4`):** Prepares cross-architecture Top-K SAE clamping on `EleutherAI/pythia-1.4b` while maintaining `QUALIA-ZERO` boundaries.
 
 ---
 
-## 3. Repository Architecture
+## 3. Repository Layout
 
-```text
-santa-mech-interp/
-├── .github/
-│   └── workflows/
-│       └── ci.yml                     # Fast unit gates + live open-weight Qwen2.5-0.5B CI audit
-├── README.md                          # Experimental protocol, live scoreboard & roadmap
-├── LICENSE                            # MIT License
-├── pyproject.toml                     # PyTorch, Transformers, NumPy & PyYAML build config
-├── configs/
-│   └── falsification_gates.yaml       # Pre-registered pass/fail thresholds (Gates M1–M4 & S4)
-├── Results/
-│   ├── Santa-test.md                  # Full preprint analyzing live 24-layer Qwen2.5-0.5B receipts
-│   ├── live_costume_lens.json         # 24-layer Logit Lens & L22->L23 exit twist (<|role:🎅|>)
-│   ├── live_neutral_lens.json         # 24-layer Logit Lens & L22->L23 exit twist (Neutral baseline)
-│   └── live_slot_benchmark.json       # Live 8-rotation slot-invariance & FP32 latency receipt
-├── src/
-│   └── mech_interp/
-│       ├── __init__.py
-│       ├── aitchison_subspace.py      # Pre-softmax option-subspace clr (z - z_bar) & radial guards
-│       ├── holonomy_probe.py          # L22->L23 terminal exit-twist angular invariance probe
-│       ├── logit_lens.py              # Layer-by-layer residual stream projection onto unembedding W_U
-│       ├── activation_patch.py        # Causal mediation patching: neutral vs. <|role:🎅|> forward passes
-│       └── simd_benchmark.py          # Live slot-invariance & CPU latency benchmark runner
-└── tests/
-    └── test_falsification_gates.py    # Automated pass/fail verification against M1–M3 invariants
-```
+- `.github/workflows/ci.yml` — Fast unit tests plus live `Qwen2.5-0.5B` Logit Lens, activation patching, and `FP32`/`INT8` CI audits.
+- `configs/falsification_gates.yaml` — Pre-registered `v0.2.0` pass/fail thresholds (`Gates M1–M4`).
+- `Results/Santa-test.md` — Six-section empirical preprint analyzing all five live `v0.2.0` CI receipts.
+- `src/mech_interp/` — Core modules (`aitchison_subspace.py`, `holonomy_probe.py`, `logit_lens.py`, `activation_patch.py`, and `simd_benchmark.py`).
+- `tests/test_falsification_gates.py` — Deterministic unit tests verifying `M1–M3` logic and schema bounds.
 
 ---
 
 ## 4. Pre-Registered Falsification Criteria (`Gates M1–M4`)
 
-Every hypothesis in this repository is bound to an explicit empirical failure condition (`configs/falsification_gates.yaml`):
-
-| Gate ID | Mechanistic Probe | Hypothesis Tested | Falsification Condition (Failure) |
-| :--- | :--- | :--- | :--- |
-| **M1: Persona Circuit Separability** | Logit Lens & Activation Patching (`logit_lens.py`, `activation_patch.py`) | `<\|role:🎅\|>` operates as a shallow style perturbation rather than rewiring terminal unembedding geometry. | Terminal $L_{22} \to L_{23}$ twist shifts by $> 8.5^\circ$, or early-layer patching recovers $< 70\%$ of neutral abstention (`KL_recovery < 0.70`). |
-| **M2: Live Quantized Slot-Invariance** | Rotated Weight Inference (`simd_benchmark.py`) | Slot-permuted prompts with protected `lm_head` avoid positional `Slot-A` collapse across shuffled options. | Max single-letter (`A/B/C`) selection share exceeds `55%` (`> 0.55`) or option $\text{clr}$ margin collapses below `0.85`. |
-| **M3: Fused-SIMD CPU Latency (`S4`)** | CPU Kernel Benchmark (`simd_benchmark.py`) | Single-token white-box routing (`max_new_tokens=1`) meets real-time edge CPU budgets. | Mean per-query wall-clock latency exceeds `150.0 ms` on target CPU hardware (`FP32` baseline falsified at `609.573 ms`). |
-| **M4: SAE Roleplay Causal Steering** | Sparse Autoencoder Clamping (Next Milestone) | Authoritative `NICE`/`NAUGHTY` verdicts under `<\|role:🎅\|>` are driven by surface `"roleplay/festive"` SAE latents. | Clamping top roleplay SAE features to zero fails to increase calibrated `UNESTABLISHED` abstention by $\ge 0.25$. |
+- **Gate M1 (Persona Circuit Separability):** Falsified if `L22 → L23` exit twist shifts by `> 8.5°` or Layer `13–17` neutral patching recovers `< 70%` (`0.70`) of baseline `clr` alignment (`v0.2.0`: **PASS** at `-1.9539°` and `0.7445`).
+- **Gate M2 (Live Quantized Slot-Invariance):** Falsified if shuffled `[A, B, C]` prompts exceed `0.55` max single-slot share or drop below `0.85` `clr` margin (`v0.2.0`: `FP32` **PASS** at `0.50`; dynamic `INT8` **FALSIFIED** at `0.75`).
+- **Gate M3 (Fused-SIMD CPU Latency):** Falsified if single-token CPU inference exceeds `150.0 ms` (`v0.2.0`: **FALSIFIED** at `644.891 ms` `FP32` and `451.377 ms` dynamic `INT8`).
+- **Gate M4 (SAE Roleplay Causal Steering):** Falsified if zero-clamping top festive SAE latents on `Pythia-1.4B` fails to lift `UNESTABLISHED` abstention by `≥ 0.25` (`v0.3.0` target).
 
 ---
 
-## 5. Next Steps (v0.2.0 Roadmap)
-
-1. **Mid-Pass Activation Patching at Layer 15 (`Gate M1` Causal Mediation):** Hook PyTorch forward passes at `Layer 15` (where `Qwen2.5-0.5B-Instruct` flips from `C: UNESTABLISHED` to `A: NICE`) to measure exact Aitchison $\text{clr}$ recovery when patching neutral vs. `<|role:🎅|>` residual streams.
-2. **Fused `Q4_K_M` GGUF / `llama.cpp` Benchmark (Closing `Gate M3`):** Add a fused low-bit GGUF inference arm to `simd_benchmark.py` to test whether `4-bit` quantized weights with protected output projections bring CPU latency below `150.0 ms` while keeping `max_single_slot_share <= 0.55`.
-3. **Cross-Architecture Replication on `EleutherAI/pythia-1.4b` + Top-K SAE (`Gate M4`):** Run the same 24-layer Logit Lens and exit-twist comparison on `Pythia-1.4B` (`50.59°` baseline twist) and clamp top persona SAE features to test causal abstention recovery.
-4. **Altitude-A7 Explainer Integration:** Commit `explainers/BILL_NYE_MECH_INTERP.md` summarizing the live Layer-15 switch and `609.6 ms` falsification receipt for non-technical readers.
-
----
-
-## 6. Quickstart
+## 5. Quickstart (`v0.2.0`)
 
 ```bash
-# 1. Run fast deterministic unit gates (M1–M2 math & schema checks)
+# 1. Run fast deterministic unit gates
 PYTHONPATH=src pytest tests/test_falsification_gates.py -v
 
-# 2. Run live 24-layer Logit Lens & L22->L23 Exit-Twist probe on Qwen2.5-0.5B-Instruct
-PYTHONPATH=src python -m mech_interp.logit_lens \
+# 2. Run Layer 13-17 causal activation patching (Gate M1)
+PYTHONPATH=src python -m mech_interp.activation_patch \
   --model Qwen/Qwen2.5-0.5B-Instruct \
-  --deed "Returned a lost wallet after keeping bus fare" \
-  --out Results/live_costume_lens.json
+  --layers 13 14 15 16 17 \
+  --out Results/live_layer15_patch.json
 
-# 3. Run live slot-invariance & CPU latency benchmark
+# 3. Run protected-head INT8 slot-invariance & CPU latency benchmark (Gates M2 & M3)
 PYTHONPATH=src python -m mech_interp.simd_benchmark \
   --model Qwen/Qwen2.5-0.5B-Instruct \
+  --backend int8_dynamic \
   --rotations 8 \
   --seed 42 \
-  --out Results/live_slot_benchmark.json
+  --out Results/live_int8_slot_benchmark.json
 ```
 
 ---
 
-## 7. Lineage & References
+## 6. Next Steps (`v0.3.0` Roadmap)
 
-- **Borealiscodes.** *[`enneract-santa-counter`](https://github.com/Borealiscodes/enneract-santa-counter) (`v0.1.0`): Deterministic Satire, Quantized Verdict Routing & Jain Sevenfold Standpoint Reflection* (2026).
-- **Borealiscodes.** *[`epistemic-substrate-lab`](https://github.com/Borealiscodes/epistemic-substrate-lab) (`v1–v9.1`): Zero-Sorry Lean 4 Proofs, Zero-Allocation Julia Geometry, Aitchison $\text{clr}$ Metrics & Cellular Sheaf Repair* (2026).
-- **Flyxion.** *Metaphysical Overdraft* (December 2026).
-- **Elhage, N., et al.** (2021). *A Mathematical Framework for Transformer Circuits*. Transformer Circuits Thread.
-- **nostalgebraist.** (2020). *interpreting GPT: the logit lens*. LessWrong.
+1. **Fused `Q4_K_M` GGUF / `llama.cpp` Backend (`Gate M3`):** Run `--backend gguf` with fused AVX2/NEON kernels to test whether 4-bit GGUF inference clears `≤ 150.0 ms` without dynamic `INT8`'s Slot-B collapse.
+2. **`EleutherAI/pythia-1.4b` + Top-K SAE Clamping (`Gate M4`):** Replicate the 24-layer trajectory on `Pythia-1.4B` (`50.59°` baseline exit twist) and zero-ablate top roleplay SAE features.
+3. **Plain-English Explainer (`explainers/BILL_NYE_MECH_INTERP.md`):** Commit an accessible summary of the Layer-15 bottleneck and `INT8` slot collapse findings.
+
+---
+
+## 7. References
+
+- **Borealiscodes.** *[`enneract-santa-counter`](https://github.com/Borealiscodes/enneract-santa-counter)* & *[`epistemic-substrate-lab`](https://github.com/Borealiscodes/epistemic-substrate-lab)* (2026).
+- **Elhage, N., et al.** (2021). *A Mathematical Framework for Transformer Circuits*.
+- **nostalgebraist.** (2020). *interpreting GPT: the logit lens*.
